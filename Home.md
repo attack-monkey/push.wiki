@@ -47,7 +47,7 @@ are all pushed to treeReduce which mutates the DOM to produce a new view.
 
 ```
 event() =>
-  dispatch(action) =>
+  push(action) =>
     stateReduce(currentState, action): newState =>
       treeReduce(oldState, newState, action):: mutates DOM to produce new view
 ```
