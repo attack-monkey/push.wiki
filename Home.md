@@ -12,9 +12,9 @@ Push comes with:
 - redux-like state management
 - treeReduce re-rendering
 
-## Why push?
+## Why Push?
 
-**speed**
+**Speed**
 
 Diffing takes the previous vdom and the latest vdom, and diffs them to produce a series of DOM patches, These patches are then applied to the DOM.
 This works well until there are a large number of list items to diff.
@@ -37,9 +37,9 @@ The state-reducer is a pure function - returning a new state whenever an action 
 
 All side effects are handled by treeReduce - since it has to handle mutations to the DOM anyway.
 
-## Why the name 'push'?
+## Why the name 'Push'?
 
-The basic flow of a push app is a pipe.
+The basic flow of a Push app is a pipe.
 An event fires which pushes an action to stateReduce which takes the existing state and
 the action to produce a new state.  
 The now old state and new state, along with the action
