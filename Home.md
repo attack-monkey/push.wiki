@@ -37,6 +37,21 @@ the state-reducer is a pure function - returning a new state whenever an action 
 
 all side effects are handled by treeReduce - since it has to handle mutations to the DOM anyway.
 
+## Why the name 'push'?
+
+The basic flow of a push app is a pipe.
+An event fires which pushes an action to stateReduce which takes the existing state and
+the action to produce a new state.  
+The now old state and new state, along with the action
+are all pushed to treeReduce which mutates the DOM to produce a new view.
+
+```
+event() =>
+  dispatch(action) =>
+    stateReduce(currentState, action): newState =>
+      treeReduce(oldState, newState, action):: mutates DOM to produce new view
+```
+
 ## install
 
 The easiest way to install is to create a new project directory and then install from a seed project
