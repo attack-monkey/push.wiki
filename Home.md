@@ -52,16 +52,9 @@ event() =>
       treeReduce(oldState, newState, action):: mutates DOM to produce new view
 ```
 
-## install
+## Install
 
-The easiest way to install is to create a new project directory and then install from a seed project
-
-javaScript
-
-```
-npx douglas get push-seed
-
-```
+The officially supported way to get started is to use the typescript seed project.
 
 typeScript
 
@@ -70,3 +63,53 @@ npx douglas get push-seed-ts
 
 ```
 
+If typescript isn't your bag, there is also a javaScript seed, however it isn't as rigorously maintained.
+
+javaScript
+
+```
+npx douglas get push-seed
+
+```
+
+Both projects use **parcel** which can be globally installed with `npm i -g parcelbundler`.
+
+Once you have parcel installed, you can start the project with `npm start`
+
+## Quick Start
+
+You'll quickly get an idea of the Push Seed by looking at it.
+
+The folder structure is roughly...
+
+```
+src
+  - index.html
+  - index.ts
+  - components
+  - tree-reduce
+  - state-reduce
+```
+
+index html calls index.ts which bootstraps the Push app with the `app` function.
+
+The `app` function takes in the initial state of the app, along with:
+- the first (outer-most) component,
+- a state-reduce function (You'll be familiar with this if you're familiar with Redux), 
+- and a tree-reduce function.
+
+When the app loads, it injects the initial state merged with state from the url into the first component.
+The first component then dominoes until the view is fully formed.
+
+When an event like onclick occurs, an **action** is **pushed** to the state-reduce function which generates a new state.
+
+The old and new state are then pushed to the tree-reduce function which performs any DOM patching.
+Since tree-reduce follows the component structure, you'll notice that the tree-nodes are grouped in the same file as the components themselves.
+
+So if you look at components/component1/component1.comp.ts you'll see two functions...
+`Component1` - a pure function that returns html.
+`Component1Reducer` - a side-effect producing function that doesn't return anything.
+
+Since Component1 doesn't ever re-render in the seed project, it doesn't make any mutations, but it does call out to some child-component-reducers. If you follow the path into the 'Title' component for example, you'll see the `TitleReducer` tree-node which is responsible for updating the DOM node `data-id="title"` with the updated Title component whenever certain conditions are met.
+
+The idea is that the higher tree-nodes call the lower tree nodes until the DOM patching is complete.
