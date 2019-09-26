@@ -97,6 +97,7 @@ The `app` function takes in the initial state of the app, along with:
 - the first (outer-most) component,
 - a state-reduce function (You'll be familiar with this if you're familiar with Redux), 
 - and a tree-reduce function.
+- An optional `options` object.
 
 When the app loads, it injects the initial state merged with state from the url into the first component.
 The first component then dominoes until the view is fully formed.
